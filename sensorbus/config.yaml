@@ -9,14 +9,12 @@ arch:
   - amd64
 init: false
 startup: services
-boot: auto
 uart: true
 homeassistant_api: true
 services:
   - mqtt:need
 map:
   - addon_config:rw
-backup: hot
 image: ghcr.io/sensorsimpl/sensorbus
 # serial_port has no default: the user must pick the adapter before the first start.
 options:
