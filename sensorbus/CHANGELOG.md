@@ -8,6 +8,23 @@ Breaking changes are marked with **BREAKING** and list the steps you need to tak
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-30
+
+### Fixed
+
+- The gateway's "Last valid frame" entity no longer floods the Home Assistant
+  logbook (an entry every 5 seconds). It is now disabled by default.
+- Gateway counters and the last valid frame are updated at most once a minute
+  instead of every 5 seconds, which greatly reduces state changes recorded by
+  Home Assistant. The serial port state and the contract status are still
+  updated immediately.
+
+### Upgrade notes
+
+- On an existing installation the "Last valid frame" entity stays enabled
+  (Home Assistant keeps your entity settings). To stop the logbook entries,
+  open the gateway device, select the entity and disable it in its settings.
+
 ## [0.1.1] - 2026-11-30
 
 ### Changed

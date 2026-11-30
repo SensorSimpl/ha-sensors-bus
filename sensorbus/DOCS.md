@@ -255,9 +255,13 @@ Gateway entities:
 | Valid frames | Frames decoded with a known profile. |
 | Invalid frames | Rejected frames: missing end marker, too long, odd length, lowercase or non-hex characters, wrong length for the profile. Garbage between frames is not counted. |
 | Frames from unknown sensors | Valid frames whose VID/PID is not in the contract. |
-| Last valid frame | Time of the last valid frame. |
+| Last valid frame | Time of the last valid frame. **Disabled by default**: it changes with every update and would fill the logbook and history. Enable it on the entity's settings page when you need it. |
 | Known sensors | Sensors remembered by the bridge. |
 | Contract | `ok` / `error`; attributes hold the error, warnings and schema version. |
+
+The counters and the last valid frame are updated at most once a minute, to
+keep the Home Assistant database small. The serial port state and the contract
+status are updated immediately.
 
 Common problems:
 

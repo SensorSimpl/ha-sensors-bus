@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration
 name: Sensor Bus Bridge
-version: "0.1.1"
+version: "0.1.2"
 slug: sensorbus
 description: Bridges a USB-UART sensor bus to Home Assistant over MQTT with auto-discovery
 url: https://github.com/SensorSimpl/ha-sensors-bus/tree/main/sensorbus

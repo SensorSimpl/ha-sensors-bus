@@ -492,8 +492,11 @@ diagnostykę i rozwiązywanie problemów, tabelę wersji schematu kontraktu.
     dodatku. To wiedza o HA, nie opis protokołu, więc sekcja 3.1 jej nie dotyczy.
 16. **Diagnostyka bramki (ustalone przy implementacji):** „czas ostatniej ramki”
     to czas ostatniej *poprawnej* ramki (znany profil). Wartości diagnostyczne
-    są publikowane tylko przy zmianie, najwyżej co 5 s, a po każdym połączeniu
-    z brokerem wysyłane są w całości.
+    są publikowane tylko przy zmianie, najwyżej co 60 s (od 0.1.2; wcześniej
+    5 s), a po każdym połączeniu z brokerem wysyłane są w całości. Stan portu
+    i kontraktu idą od razu. Encja „ostatnia poprawna ramka” jest domyślnie
+    wyłączona (`enabled_by_default: false`), bo przy każdej aktualizacji tworzy
+    wpis w dzienniku HA (test na HA OS, 2026-11-30).
 17. **Logi (ustalone przy implementacji):** ostrzeżenia o nieznanym VID/PID
     (z surową treścią) i o wartościach spoza zakresu są ograniczone do jednego
     na 10 minut na VID/PID albo na pole czujnika; pozostałe wystąpienia trafiają

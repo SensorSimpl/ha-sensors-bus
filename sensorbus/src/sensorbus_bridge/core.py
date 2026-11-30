@@ -61,7 +61,10 @@ class Counters:
 
 
 class BridgeCore:
-    DIAGNOSTICS_INTERVAL = 5.0  # s, max rate of counter updates
+    # Max rate of gateway counter / last-frame updates. Every update is a state
+    # change recorded by Home Assistant, so keep it low. Port state and contract
+    # status are still published immediately.
+    DIAGNOSTICS_INTERVAL = 60.0  # s
     LOG_REPEAT_INTERVAL = 600.0  # s, rate limit for repeated warnings
 
     def __init__(

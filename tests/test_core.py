@@ -126,7 +126,7 @@ def test_counters_and_unknown(core, clock):
     assert core.counters.invalid == 1
     assert core.counters.valid == 0
     core.drain()
-    clock.advance(10)
+    clock.advance(BridgeCore.DIAGNOSTICS_INTERVAL)
     core.tick()
     out = messages(core)
     assert out["sensorbus/gateway/sensorbus_gw_a50285bi/frames_unknown"] == "1"
@@ -135,6 +135,26 @@ def test_counters_and_unknown(core, clock):
     assert "sensorbus/gateway/sensorbus_gw_a50285bi/last_frame" not in out
     assert "sensorbus/gateway/sensorbus_gw_a50285bi/port" not in out
     assert not any(t.startswith("homeassistant/device/sensorbus_00000009") for t in out)
+
+
+def test_diagnostics_rate_limited_but_port_immediate(core, clock):
+    valid = "sensorbus/gateway/sensorbus_gw_a50285bi/frames_valid"
+    last = "sensorbus/gateway/sensorbus_gw_a50285bi/last_frame"
+    port = "sensorbus/gateway/sensorbus_gw_a50285bi/port"
+    for _ in range(5):  # frames every 10 s for 50 s
+        clock.advance(10)
+        core.feed(frame(1, 1, 1, temp(20)))
+        core.tick()
+    out = messages(core)
+    assert valid not in out
+    assert last not in out
+    clock.advance(10)  # 60 s since the last diagnostics update
+    core.tick()
+    out = messages(core)
+    assert out[valid] == "5"
+    assert last in out
+    core.on_port_state(False)  # not rate limited
+    assert messages(core)[port] == "OFF"
 
 
 def test_out_of_range_not_published_but_sensor_online(core):
@@ -188,6 +208,10 @@ def test_gateway_discovery_diagnostics(core):
         "contract",
     }
     assert all(c["entity_category"] == "diagnostic" for c in gw["components"].values())
+    assert gw["components"]["last_frame"]["enabled_by_default"] is False
+    assert all(
+        "enabled_by_default" not in c for k, c in gw["components"].items() if k != "last_frame"
+    )
     assert "'offline'" in gw["availability"][0]["value_template"]
     assert out["sensorbus/gateway/sensorbus_gw_a50285bi/contract"] == "ok"
     assert (

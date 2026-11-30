@@ -64,7 +64,9 @@ GATEWAY_ENTITIES: dict[str, tuple[str, dict[str, Any], dict[str, str]]] = {
     ),
     "last_frame": (
         "sensor",
-        {"device_class": "timestamp"},
+        # Disabled by default: a timestamp that changes every minute would fill the
+        # Home Assistant logbook and history. Users can enable it when diagnosing.
+        {"device_class": "timestamp", "enabled_by_default": False},
         {"en": "Last valid frame", "pl": "Ostatnia poprawna ramka"},
     ),
     "known_sensors": (
