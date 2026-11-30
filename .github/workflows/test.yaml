@@ -1,0 +1,62 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            sensorbus/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Ruff (lint)
+        run: ruff check .
+
+      - name: Ruff (format)
+        run: ruff format --check .
+
+      - name: Pytest
+        run: pytest -q
+
+      - name: Add-on version matches the package version
+        run: |
+          addon=$(python -c "from ruamel.yaml import YAML;print(YAML(typ='safe').load(open('sensorbus/config.yaml'))['version'])")
+          package=$(PYTHONPATH=sensorbus/src python -c "import sensorbus_bridge;print(sensorbus_bridge.__version__)")
+          echo "config.yaml: $addon, package: $package"
+          test "$addon" = "$package"
+
+  addon-lint:
+    name: Add-on lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run Home Assistant add-on linter
+        uses: frenck/action-addon-linter@v2.21.3
+        with:
+          path: "./sensorbus"

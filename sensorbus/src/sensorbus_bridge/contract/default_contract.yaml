@@ -1,0 +1,84 @@
+# Sensor Bus contract: describes the bus protocol and the sensor types.
+#
+# Edit this file to add new sensor types; no code changes are needed.
+# The add-on reloads it automatically (within a few seconds) after you save.
+# If the new version is invalid, the add-on keeps the last valid one and shows
+# the error in the log and in the gateway's "Contract" diagnostic entity.
+#
+# Full reference: see the add-on documentation (Documentation tab).
+
+schema_version: 1
+
+framing:
+  start: "9EAD"              # raw start marker bytes (hex)
+  end: "D9EA"                # raw end marker bytes (hex)
+  encoding: hex_ascii_upper  # payload: each data byte as two characters 0-9A-F
+  endianness: little         # multi-byte fields: least significant byte first
+  max_payload_chars: 256     # longer frames are rejected
+
+header:
+  - { key: vid, type: uint32 }
+  - { key: pid, type: uint32 }
+  - { key: serial, type: uint32 }
+
+profiles:
+  - vid: 1
+    pid: 1
+    manufacturer: "DIY"
+    model: { en: "Temperature sensor", pl: "Czujnik temperatury" }
+    report_interval: 10      # seconds between frames sent by the sensor
+    missed_reports: 3        # unavailable after this many missed frames
+    fields:
+      - key: temperature     # part of the entity unique_id: never rename
+        type: int16
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+        unit: "°C"
+        min: -40
+        max: 85
+        publish: { deadband: 0.2 }
+
+  - vid: 1
+    pid: 2
+    manufacturer: "DIY"
+    model: { en: "Humidity sensor", pl: "Czujnik wilgotności" }
+    report_interval: 10
+    missed_reports: 3
+    fields:
+      - key: humidity
+        type: uint8
+        device_class: humidity
+        unit: "%"
+        min: 0
+        max: 100
+        publish: { deadband: 1 }
+
+  - vid: 1
+    pid: 3
+    manufacturer: "DIY"
+    model: { en: "Temperature & humidity sensor", pl: "Czujnik temperatury i wilgotności" }
+    report_interval: 10
+    missed_reports: 3
+    fields:
+      - key: temperature
+        type: int16
+        scale: 0.1
+        precision: 1
+        device_class: temperature
+        unit: "°C"
+        min: -40
+        max: 85
+        publish: { deadband: 0.2 }
+      - key: humidity
+        type: uint8
+        device_class: humidity
+        unit: "%"
+        min: 0
+        max: 100
+        publish: { deadband: 1 }
+
+# Per-sensor settings, keyed by VID, PID and serial number, e.g.:
+# overrides:
+#   - { vid: 1, pid: 3, serial: 0x12345678, report_interval: 60 }
+overrides: []

@@ -1,0 +1,9 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Start the Sensor Bus Bridge
+# ==============================================================================
+bashio::log.info "Starting Sensor Bus Bridge..."
+exec python3 -m sensorbus_bridge \
+    --options /data/options.json \
+    --config-dir /config \
+    --data-dir /data

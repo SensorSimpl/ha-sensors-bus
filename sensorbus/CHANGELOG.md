@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this add-on are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Breaking changes are marked with **BREAKING** and list the steps you need to take.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-30
+
+### Added
+
+- First release.
+- Reads frames from a USB-UART sensor bus and publishes sensors to Home Assistant
+  over MQTT with device-based discovery (one device per sensor, connected via
+  the gateway device).
+- Contract file (`contract.yaml`, schema version 1) describing framing, header and
+  sensor profiles; created with profiles 1/1, 1/2 and 1/3 on first start,
+  validated with clear error paths and reloaded automatically on change.
+- Publish policy per field, profile or add-on default: `every` / `on_change`,
+  deadband, maximum and minimum interval.
+- Sensor availability from received frames with `report_interval × missed_reports`
+  timeouts; gateway availability from the MQTT last will and the serial port state.
+- Gateway diagnostic entities: serial port, valid / invalid / unknown frame
+  counters, last valid frame, known sensors, contract status.
+- Persistent list of known sensors in `/data` (state schema version 1).
+- English and Polish translations of the options and of the default contract names.
+- Sensor bus simulator for testing without hardware.

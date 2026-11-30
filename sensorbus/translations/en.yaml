@@ -1,0 +1,72 @@
+configuration:
+  serial_port:
+    name: Serial port
+    description: >-
+      The USB-UART adapter connected to the sensor bus. Prefer the
+      /dev/serial/by-id/... path, which does not change between reboots.
+  baudrate:
+    name: Baud rate
+    description: Serial port speed in bits per second.
+  data_bits:
+    name: Data bits
+    description: Number of data bits per character.
+  parity:
+    name: Parity
+    description: Parity check of the serial port.
+  stop_bits:
+    name: Stop bits
+    description: Number of stop bits.
+  gateway_name:
+    name: Gateway name
+    description: >-
+      Name of the gateway device in Home Assistant. Also used as its identifier
+      when the adapter has no serial number; changing it then creates a new
+      gateway device.
+  mqtt_host:
+    name: MQTT broker host
+    description: >-
+      Leave empty to use the Mosquitto broker add-on. Set to use an external
+      broker.
+  mqtt_port:
+    name: MQTT broker port
+    description: Port of the external MQTT broker (default 1883).
+  mqtt_username:
+    name: MQTT username
+    description: Username for the external MQTT broker.
+  mqtt_password:
+    name: MQTT password
+    description: Password for the external MQTT broker.
+  log_level:
+    name: Log level
+    description: >-
+      Amount of detail in the add-on log. "debug" also logs every raw frame
+      in hex.
+  report_interval:
+    name: Default report interval
+    description: >-
+      Seconds between frames sent by a sensor, used when neither the contract
+      profile nor an override sets it.
+  missed_reports:
+    name: Default missed reports
+    description: >-
+      A sensor becomes unavailable after this many report intervals without a
+      valid frame, unless the contract sets it.
+  publish_mode:
+    name: Default publish mode
+    description: >-
+      "every": publish each reading; "on_change": publish only when the value
+      changes by at least the deadband.
+  publish_deadband:
+    name: Default deadband
+    description: >-
+      Minimum change needed to publish in "on_change" mode, in the field's
+      units. Usually set per field in the contract instead.
+  publish_max_interval:
+    name: Default maximum interval
+    description: >-
+      Publish at least every N seconds, even without a change (0 = off).
+  publish_min_interval:
+    name: Default minimum interval
+    description: >-
+      Do not publish a field more often than every N seconds (0 = off). The
+      newest value is published when the interval ends.

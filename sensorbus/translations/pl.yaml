@@ -1,0 +1,72 @@
+configuration:
+  serial_port:
+    name: Port szeregowy
+    description: >-
+      Adapter USB-UART podłączony do magistrali czujników. Najlepiej wybrać
+      ścieżkę /dev/serial/by-id/..., która nie zmienia się po restarcie.
+  baudrate:
+    name: Prędkość
+    description: Prędkość portu szeregowego w bitach na sekundę.
+  data_bits:
+    name: Bity danych
+    description: Liczba bitów danych w znaku.
+  parity:
+    name: Parzystość
+    description: Kontrola parzystości portu szeregowego.
+  stop_bits:
+    name: Bity stopu
+    description: Liczba bitów stopu.
+  gateway_name:
+    name: Nazwa bramki
+    description: >-
+      Nazwa urządzenia bramki w Home Assistant. Służy też jako jego
+      identyfikator, gdy adapter nie ma numeru seryjnego; wtedy zmiana nazwy
+      tworzy nowe urządzenie bramki.
+  mqtt_host:
+    name: Adres brokera MQTT
+    description: >-
+      Zostaw puste, aby użyć dodatku Mosquitto. Ustaw, aby użyć zewnętrznego
+      brokera.
+  mqtt_port:
+    name: Port brokera MQTT
+    description: Port zewnętrznego brokera MQTT (domyślnie 1883).
+  mqtt_username:
+    name: Użytkownik MQTT
+    description: Nazwa użytkownika zewnętrznego brokera MQTT.
+  mqtt_password:
+    name: Hasło MQTT
+    description: Hasło do zewnętrznego brokera MQTT.
+  log_level:
+    name: Poziom logowania
+    description: >-
+      Szczegółowość logu dodatku. „debug” zapisuje też każdą surową ramkę
+      w hex.
+  report_interval:
+    name: Domyślny interwał raportowania
+    description: >-
+      Liczba sekund między ramkami wysyłanymi przez czujnik, używana, gdy nie
+      ustawia jej ani profil w kontrakcie, ani override.
+  missed_reports:
+    name: Domyślna liczba pominiętych raportów
+    description: >-
+      Czujnik staje się niedostępny po tylu interwałach bez poprawnej ramki,
+      chyba że kontrakt mówi inaczej.
+  publish_mode:
+    name: Domyślny tryb publikacji
+    description: >-
+      „every”: publikuj każdy odczyt; „on_change”: publikuj tylko zmianę
+      o co najmniej strefę martwą.
+  publish_deadband:
+    name: Domyślna strefa martwa
+    description: >-
+      Minimalna zmiana wymagana do publikacji w trybie „on_change”,
+      w jednostkach pola. Zwykle ustawiana per pole w kontrakcie.
+  publish_max_interval:
+    name: Domyślny maksymalny odstęp
+    description: >-
+      Publikuj co najmniej co N sekund, nawet bez zmiany (0 = wyłączone).
+  publish_min_interval:
+    name: Domyślny minimalny odstęp
+    description: >-
+      Nie publikuj pola częściej niż co N sekund (0 = wyłączone). Po upływie
+      odstępu publikowana jest najnowsza wartość.

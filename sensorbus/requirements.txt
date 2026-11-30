@@ -1,0 +1,4 @@
+aiomqtt==2.5.1
+paho-mqtt==2.2.0
+pyserial==3.5
+ruamel.yaml==0.19.1

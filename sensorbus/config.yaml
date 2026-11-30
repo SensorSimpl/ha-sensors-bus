@@ -1,0 +1,52 @@
+# https://developers.home-assistant.io/docs/add-ons/configuration
+name: Sensor Bus Bridge
+version: "0.1.0"
+slug: sensorbus
+description: Bridges a USB-UART sensor bus to Home Assistant over MQTT with auto-discovery
+url: https://github.com/SensorSimpl/ha-sensors-bus/tree/main/sensorbus
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+uart: true
+homeassistant_api: true
+services:
+  - mqtt:need
+map:
+  - addon_config:rw
+backup: hot
+image: ghcr.io/sensorsimpl/sensorbus
+# serial_port has no default: the user must pick the adapter before the first start.
+options:
+  baudrate: 115200
+  data_bits: 8
+  parity: none
+  stop_bits: 1
+  gateway_name: Sensor bus gateway
+  log_level: info
+  report_interval: 10
+  missed_reports: 3
+  publish_mode: on_change
+  publish_deadband: 0
+  publish_max_interval: 300
+  publish_min_interval: 0
+schema:
+  serial_port: device(subsystem=tty)
+  baudrate: int(50,4000000)
+  data_bits: list(5|6|7|8)
+  parity: list(none|even|odd)
+  stop_bits: list(1|2)
+  gateway_name: str
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
+  log_level: list(debug|info|warning|error)
+  report_interval: float(0.1,)
+  missed_reports: int(1,)
+  publish_mode: list(every|on_change)
+  publish_deadband: float(0,)
+  publish_max_interval: int(0,)
+  publish_min_interval: int(0,)

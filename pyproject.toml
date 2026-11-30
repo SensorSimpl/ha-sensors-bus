@@ -1,0 +1,24 @@
+[project]
+name = "sensorbus-bridge-dev"
+version = "0.1.0"
+description = "Development configuration for the Sensor Bus Home Assistant add-on"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["sensorbus/src", "tools"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["sensorbus/src/sensorbus_bridge/contract/ha_classes.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sensorbus_bridge"]
+known-local-folder = ["conftest", "simulator"]
