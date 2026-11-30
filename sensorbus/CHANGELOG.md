@@ -18,6 +18,10 @@ Breaking changes are marked with **BREAKING** and list the steps you need to tak
   instead of every 5 seconds, which greatly reduces state changes recorded by
   Home Assistant. The serial port state and the contract status are still
   updated immediately.
+- When the whole system boots, the add-on no longer falls back to English
+  because Home Assistant Core is not up yet (HTTP 502). It now waits up to
+  2 minutes for Home Assistant to report its language before publishing
+  devices, so device and entity names do not flip between languages.
 
 ### Upgrade notes
 

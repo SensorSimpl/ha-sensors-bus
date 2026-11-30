@@ -83,7 +83,7 @@ async def main_async(args: argparse.Namespace) -> int:
         mqtt = found
         _LOGGER.info("Using MQTT broker from the Supervisor: %s:%d", mqtt.host, mqtt.port)
 
-    language = args.language or await supervisor.ha_language() or "en"
+    language = args.language or await supervisor.wait_for_ha_language() or "en"
     _LOGGER.info("Home Assistant language: %s", language)
 
     app = App(settings, supervisor=supervisor, mqtt=mqtt, language=language)

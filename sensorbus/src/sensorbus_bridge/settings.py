@@ -8,6 +8,7 @@ import logging
 import os
 import urllib.error
 import urllib.request
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,9 @@ from .policy import EffectivePolicy
 _LOGGER = logging.getLogger(__name__)
 
 SUPERVISOR_URL = "http://supervisor"
+# How long to wait at start-up for Home Assistant Core to report its language.
+LANGUAGE_WAIT_TIMEOUT = 120.0  # s
+LANGUAGE_WAIT_INTERVAL = 5.0  # s
 
 
 @dataclass(frozen=True, slots=True)
@@ -140,13 +144,48 @@ class Supervisor:
             password=data.get("password") or None,
         )
 
-    async def ha_language(self) -> str | None:
+    async def ha_language(self, *, log_errors: bool = True) -> str | None:
         if not self.available:
             return None
         try:
             body = await self.get("/core/api/config")
         except (urllib.error.URLError, OSError, ValueError) as err:
-            _LOGGER.warning("Cannot read the Home Assistant language: %s", err)
+            if log_errors:
+                _LOGGER.warning("Cannot read the Home Assistant language: %s", err)
+            else:
+                _LOGGER.debug("Home Assistant API not ready: %s", err)
             return None
         language = body.get("language") if isinstance(body, dict) else None
         return str(language) if language else None
+
+    async def wait_for_ha_language(
+        self,
+        *,
+        timeout: float = LANGUAGE_WAIT_TIMEOUT,
+        interval: float = LANGUAGE_WAIT_INTERVAL,
+        sleep: Callable[[float], Awaitable[object]] = asyncio.sleep,
+    ) -> str | None:
+        """Read the HA language, waiting while Home Assistant Core is starting.
+
+        When the whole system boots, the add-on can start before Home Assistant
+        Core answers (HTTP 502). Publishing discovery in a fallback language
+        would rename devices and entities until Home Assistant comes online.
+        """
+        if not self.available:
+            return None
+        waited = 0.0
+        while True:
+            language = await self.ha_language(log_errors=False)
+            if language:
+                return language
+            if waited >= timeout:
+                _LOGGER.warning(
+                    "Home Assistant did not report its language within %.0f s; using "
+                    "English until it comes online",
+                    timeout,
+                )
+                return None
+            if waited == 0:
+                _LOGGER.info("Waiting for Home Assistant to start (up to %.0f s)", timeout)
+            await sleep(interval)
+            waited += interval

@@ -501,3 +501,8 @@ diagnostykę i rozwiązywanie problemów, tabelę wersji schematu kontraktu.
     (z surową treścią) i o wartościach spoza zakresu są ograniczone do jednego
     na 10 minut na VID/PID albo na pole czujnika; pozostałe wystąpienia trafiają
     na poziom debug. Odrzucone ramki są logowane na poziomie debug.
+18. **Język przy starcie (od 0.1.2):** gdy API HA jeszcze nie odpowiada (start
+    całego systemu, HTTP 502), mostek ponawia odczyt języka co 5 s przez
+    maksymalnie 120 s, zanim opublikuje discovery. Potem przyjmuje `en`, a język
+    poprawia przy wiadomości birth HA. Zauważone przy teście na HA OS 2026-11-30:
+    bez tego nazwy urządzeń przez ~30 s były po angielsku.
