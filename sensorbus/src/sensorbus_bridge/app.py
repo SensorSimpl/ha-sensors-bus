@@ -29,7 +29,7 @@ _LOGGER = logging.getLogger(__name__)
 
 TICK_INTERVAL = 0.5
 CONTRACT_CHECK_INTERVAL = 5.0
-MQTT_MAX_BACKOFF = 60.0
+MQTT_MAX_BACKOFF = 30.0
 
 
 class App:

@@ -12,6 +12,18 @@ and publishes the sensors to Home Assistant over MQTT, with automatic discovery.
 
 ## Installation
 
+### Requirements
+
+- **Home Assistant 2024.11 or newer** (required). The bridge uses MQTT device
+  discovery, which older versions do not support; the add-on cannot be
+  installed on them.
+- **Home Assistant 2026.11 or newer** (recommended). Older versions have a bug in
+  device discovery: deleting a single sensor entity in Home Assistant, or
+  removing (or setting `ignore: true` on) a contract field whose entity is
+  disabled, removes the whole sensor device. The bridge then forgets the sensor,
+  and it comes back with its next frame, but customisations of its entities
+  (names, icons, areas) are lost.
+
 ### 1. Pass the USB adapter through to the Home Assistant VM
 
 Home Assistant OS runs in a virtual machine, so the host has to hand the USB

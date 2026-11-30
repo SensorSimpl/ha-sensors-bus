@@ -440,7 +440,11 @@ diagnostykę i rozwiązywanie problemów, tabelę wersji schematu kontraktu.
    - zmiana profilu to podmiana jednej wiadomości (usunięty komponent wysyłany jako
      `{"platform": "sensor"}`).
 
-   Wymaga HA ≥ 2024.11. Zweryfikowane w kodzie HA: encja sensora MQTT bez `name`,
+   Wymaga HA ≥ 2024.11 (sprawdzone w kodzie: obsługa `components` pojawia się
+   w 2024.11.0), zadeklarowane jako `homeassistant: "2024.11.0"` w `config.yaml`.
+   Zalecane HA ≥ 2026.11: starsze wersje przy usunięciu pojedynczej encji albo
+   wyłączonego komponentu usuwają całe urządzenie (home-assistant/core#186084).
+   Zweryfikowane w kodzie HA: encja sensora MQTT bez `name`,
    ale z `device_class`, dostaje przetłumaczoną nazwę klasy.
 5. **Schemat kontraktu:** sekcja 3.4.
 6. **Identyfikatory (stałe, sekcja 10.1):**

@@ -8,6 +8,16 @@ Breaking changes are marked with **BREAKING** and list the steps you need to tak
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-30
+
+### Changed
+
+- The add-on now declares its minimum Home Assistant version, 2024.11.0 (needed
+  for MQTT device discovery), so it cannot be installed where it would not work.
+  The documentation recommends 2026.11 or newer.
+- The MQTT reconnect delay is now capped at 30 seconds (was 60), so sensors come
+  back sooner after a long broker outage.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
